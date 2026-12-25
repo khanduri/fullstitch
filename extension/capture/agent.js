@@ -4,6 +4,7 @@
   if (globalThis.__fullstitch) return;
 
   const MIN_SCROLLER_SIZE = 100;
+  const PAINT_SETTLE_MS = 100;
   // Fixed elements covering most of the viewport are usually backgrounds, not
   // headers or banners, so they stay visible in every tile.
   const BACKGROUND_COVERAGE = 0.8;
@@ -76,15 +77,19 @@
     }
   }
 
+  // Returns how many elements were newly hidden.
   function hideFixedElements() {
     const viewportArea = window.innerWidth * window.innerHeight;
+    let hidden = 0;
     for (const el of document.querySelectorAll('*')) {
       const style = getComputedStyle(el);
       if (style.position !== 'fixed' || style.visibility === 'hidden') continue;
       if (session.scroller && el.contains(session.scroller)) continue;
       if (visibleArea(el.getBoundingClientRect()) >= viewportArea * BACKGROUND_COVERAGE) continue;
       overrideStyle(el, { visibility: 'hidden' });
+      hidden++;
     }
+    return hidden;
   }
 
   function measure() {
@@ -128,6 +133,15 @@
   }
 
   const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // A requestAnimationFrame callback runs before paint, so a style change made now
+  // is only on screen after a later frame. Slow or software-rendered machines need
+  // a little extra time beyond that before the compositor shows it.
+  async function waitForPaint() {
+    await nextFrame();
+    await nextFrame();
+    await sleep(PAINT_SETTLE_MS);
+  }
 
   function prepare({ maxHeight, maxDeviceWidth }) {
     if (session) restore();
@@ -151,6 +165,7 @@
     (session.scroller || window).scrollTo({ left: x, top: y, behavior: 'instant' });
     await nextFrame();
     await nextFrame();
+    if (currentScroll().y > 0) hideFixedElements();
     const { fullHeight, truncated } = measure();
     return { ...currentScroll(), fullHeight, truncated };
   }
@@ -160,8 +175,9 @@
   // elements are re-checked on every screen below the first.
   async function settle() {
     if (!session) throw new Error('Capture session was not prepared');
-    if (currentScroll().y > 0) hideFixedElements();
-    await nextFrame();
+    const newlyHidden = currentScroll().y > 0 ? hideFixedElements() : 0;
+    if (newlyHidden > 0) await waitForPaint();
+    else await nextFrame();
   }
 
   function restore() {
