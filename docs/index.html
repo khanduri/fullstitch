@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fullstitch - Private full-page screenshots for Chrome</title>
+    <meta
+      name="description"
+      content="A free, open-source Chrome extension that captures an entire web page as one image or PDF. No accounts, no analytics, no network requests."
+    />
+    <meta property="og:title" content="Fullstitch - Private full-page screenshots for Chrome" />
+    <meta
+      property="og:description"
+      content="Capture a whole web page as one image or PDF. Everything stays on your computer."
+    />
+    <meta property="og:image" content="https://khanduri.github.io/fullstitch/images/viewer.webp" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="./">
+        <img src="images/icon.svg" alt="" width="28" height="28" />
+        Fullstitch
+      </a>
+      <nav aria-label="Site">
+        <a href="#install">Install</a>
+        <a href="https://github.com/khanduri/fullstitch">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <h1>Screenshot the whole page. Keep it on your computer.</h1>
+          <p class="lede">
+            Fullstitch is a free Chrome extension that captures a web page from top to bottom as one image or PDF.
+            It makes no network requests at all, so nothing you capture ever leaves your computer.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#install">Install Fullstitch</a>
+            <a class="button" href="https://github.com/khanduri/fullstitch">Read the source</a>
+          </div>
+          <p class="fine">Open source under the MIT license, and you never need an account.</p>
+        </div>
+
+        <figure class="strip" aria-labelledby="strip-caption">
+          <div class="strip-frame">
+            <img
+              src="images/capture.webp"
+              width="900"
+              height="2627"
+              alt="A full-page capture of a long article about mending stitches, from the site header down to the footer."
+            />
+            <div class="seams" aria-hidden="true">
+              <span class="seam first" style="--at: 0%; --n: 0"><span>1</span></span>
+              <span class="seam" style="--at: 23.21%; --n: 1"><span>2</span></span>
+              <span class="seam" style="--at: 46.42%; --n: 2"><span>3</span></span>
+              <span class="seam" style="--at: 69.63%; --n: 3"><span>4</span></span>
+              <span class="seam" style="--at: 92.83%; --n: 4"><span>5</span></span>
+            </div>
+          </div>
+          <figcaption id="strip-caption">
+            A real capture made by Fullstitch: five screens stitched into one image. The dashed lines mark where each
+            screen begins, and the site's fixed header appears once, at the top, where it belongs.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Click the button</h3>
+            <p>Or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> on any page. Fullstitch only gets access to a tab when you ask it to.</p>
+          </li>
+          <li>
+            <h3>It scrolls and captures</h3>
+            <p>One screen at a time, at your display's full resolution. Fixed headers, cookie banners and sticky bars are held in place so they don't repeat.</p>
+          </li>
+          <li>
+            <h3>The screens are stitched</h3>
+            <p>A new tab opens with the finished page. Download it as PNG, JPEG or PDF, or copy it to the clipboard.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section privacy" aria-labelledby="private">
+        <h2 id="private">Private because it can't phone home</h2>
+        <div class="columns">
+          <div>
+            <p>
+              Plenty of extensions promise not to collect your data. Fullstitch is built so that it can't. Its pages run
+              under a browser security policy that blocks every network request, whatever the code tries to do:
+            </p>
+            <pre class="policy"><code>connect-src 'none'</code></pre>
+            <p>
+              An automated test also fails the build if any network code or web address ever appears in the extension.
+              You can check it yourself by watching the Network tab in Chrome's developer tools while you take a
+              capture: no requests appear.
+            </p>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Where captures are kept</dt>
+              <dd>In your browser, on this computer. Delete one and it's gone.</dd>
+            </div>
+            <div>
+              <dt>What it can see</dt>
+              <dd>Only the tab you capture, only when you click. No access to sites in the background.</dd>
+            </div>
+            <div>
+              <dt>What it sends</dt>
+              <dd>Nothing at all, including analytics, crash reports and usage counts.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="handles">
+        <h2 id="handles">Made for real pages, not just tidy ones</h2>
+        <ul class="handles">
+          <li><strong>Fixed headers and banners</strong> appear once instead of on every screen, even ones that only show up after you scroll.</li>
+          <li><strong>Web apps that scroll inside a panel</strong>, like mail and chat, get their scrolling content captured.</li>
+          <li><strong>Wide pages</strong> that scroll sideways are captured in both directions.</li>
+          <li><strong>Pages that keep loading</strong> as you scroll are followed to the end, up to a sensible limit.</li>
+          <li><strong>Very long pages</strong> are split into parts that line up exactly, because browsers can't hold one image that tall.</li>
+          <li><strong>Retina and HiDPI screens</strong> are captured at full sharpness.</li>
+        </ul>
+        <figure class="viewer-shot">
+          <img
+            src="images/viewer.webp"
+            width="2560"
+            height="1600"
+            loading="lazy"
+            alt="The Fullstitch viewer showing a captured article, with buttons to download PNG, JPEG or PDF, copy, view at actual size, and delete."
+          />
+          <figcaption>The viewer opens after every capture. Your past captures are a right-click away in the history.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section install" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <p class="note">
+          Fullstitch isn't in the Chrome Web Store. You install it from its source code, which takes about a minute and
+          means you can read exactly what you're running.
+        </p>
+
+        <div class="columns">
+          <div>
+            <h3>Ask your AI coding agent</h3>
+            <p>If you use Claude Code, Codex, Cursor or a similar agent, paste this and it will set things up and walk you through the last clicks:</p>
+            <div class="prompt">
+              <p id="agent-prompt">Install the Fullstitch Chrome extension for me by following https://github.com/khanduri/fullstitch/blob/main/AGENT_INSTALL.md</p>
+              <button type="button" class="button small" data-copy="agent-prompt">Copy prompt</button>
+            </div>
+          </div>
+
+          <div>
+            <h3>Or do it yourself</h3>
+            <ol class="manual">
+              <li>
+                <a href="https://github.com/khanduri/fullstitch/archive/refs/heads/main.zip">Download the code</a> and unzip it
+                somewhere permanent, like your home folder.
+              </li>
+              <li>Open <code>chrome://extensions</code> in Chrome.</li>
+              <li>Turn on <strong>Developer mode</strong> in the top right corner.</li>
+              <li>Click <strong>Load unpacked</strong> and choose the <code>extension</code> folder inside the download.</li>
+              <li>Pin Fullstitch from the puzzle-piece menu.</li>
+            </ol>
+            <p class="fine">Works in Chrome 116 and newer, and in Edge, Brave, Arc and other Chromium browsers.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Fullstitch is free and open source under the MIT license.</p>
+      <p>
+        <a href="https://github.com/khanduri/fullstitch">Source code</a>
+        <a href="https://github.com/khanduri/fullstitch/issues">Report a problem</a>
+      </p>
+      <p class="fine">This website has no analytics or cookies, and loads nothing from other servers.</p>
+    </footer>
+  </body>
+</html>

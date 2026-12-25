@@ -1,0 +1,507 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f5f7fc;
+  --white: #ffffff;
+  --ink: #16203a;
+  --muted: #56617a;
+  --thread: #2f5bd3;
+  --thread-dark: #2449ad;
+  --thread-pale: #9db4f2;
+  --seam: #dfe5f2;
+  --measure: 38rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-optical-sizing: auto;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--thread);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--thread-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--thread);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-stretch: 85%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6.2vw, 4.75rem);
+  font-weight: 720;
+  letter-spacing: -0.012em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-stretch: 90%;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+code,
+kbd,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--seam);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--white);
+}
+
+code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--seam);
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Header and footer */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-stretch: 85%;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.75rem;
+  font-weight: 500;
+}
+
+.site-header nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--thread);
+}
+
+.site-footer {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 4rem;
+  border-top: 1px solid var(--seam);
+  color: var(--muted);
+}
+
+.site-footer a {
+  margin-right: 1.5rem;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.button.primary {
+  border-color: var(--thread);
+  background: var(--thread);
+  color: var(--white);
+}
+
+.button.primary:hover {
+  border-color: var(--thread-dark);
+  background: var(--thread-dark);
+  color: var(--white);
+}
+
+.button.small {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+/* Hero: text on the left stays in view while the stitched page scrolls past. */
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding: clamp(2rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+.hero-text {
+  position: sticky;
+  top: clamp(2rem, 12vh, 7rem);
+  display: grid;
+  gap: 1.75rem;
+  max-width: var(--measure);
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.strip {
+  margin: 0;
+}
+
+.strip-frame {
+  position: relative;
+  border: 1px solid var(--seam);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 2rem 4rem -2rem rgb(22 32 58 / 35%);
+}
+
+.strip-frame img {
+  border-radius: 5px;
+}
+
+.seams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Each seam is a dashed thread across the capture, numbered with the screen that starts there. */
+.seam {
+  position: absolute;
+  top: var(--at);
+  left: -1.25rem;
+  right: -1.25rem;
+  height: 3px;
+  margin-top: -1.5px;
+  background: repeating-linear-gradient(90deg, var(--thread) 0 12px, transparent 12px 20px);
+  animation: sew 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(500ms + var(--n) * 220ms);
+}
+
+.seam span {
+  position: absolute;
+  top: 50%;
+  right: -2.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.8rem;
+  border-radius: 50%;
+  background: var(--thread);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Screen 1 starts at the top edge, so it gets a number but no thread. */
+.seam.first {
+  background: none;
+  animation: none;
+}
+
+@keyframes sew {
+  from {
+    clip-path: inset(-1rem 100% -1rem 0);
+  }
+  to {
+    clip-path: inset(-1rem -3rem -1rem 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seam {
+    animation: none;
+  }
+}
+
+.strip figcaption {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Sections */
+
+.section {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  border-top: 1px solid var(--seam);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.columns > div {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  color: var(--thread);
+  font-size: 3.5rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.steps p,
+.handles li,
+.facts dd,
+.note {
+  color: var(--muted);
+}
+
+.policy {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 1.125rem;
+}
+
+.policy code {
+  padding: 0;
+  background: none;
+}
+
+.facts {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.facts div {
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--thread-pale);
+}
+
+.facts dt {
+  font-size: 1.25rem;
+  font-stretch: 90%;
+  font-weight: 650;
+}
+
+.facts dd {
+  margin: 0.25rem 0 0;
+}
+
+.handles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handles strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.viewer-shot {
+  margin: 1.5rem 0 0;
+}
+
+.viewer-shot img {
+  border: 1px solid var(--seam);
+  border-radius: 8px;
+  box-shadow: 0 2rem 4rem -2.5rem rgb(22 32 58 / 35%);
+}
+
+.viewer-shot figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Install */
+
+.note {
+  max-width: var(--measure);
+  font-size: 1.1875rem;
+}
+
+.prompt {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border: 2px dashed var(--thread-pale);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.prompt p {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.manual {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.manual li::marker {
+  color: var(--thread);
+  font-weight: 700;
+}
+
+/* Small screens */
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-text {
+    position: static;
+  }
+
+  .lede {
+    font-size: 1.125rem;
+  }
+
+  /* Leave room on both sides for the seam threads and screen numbers. */
+  .strip {
+    width: min(100% - 5rem, 22rem);
+    margin-left: 1.25rem;
+  }
+
+  .steps,
+  .columns,
+  .handles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

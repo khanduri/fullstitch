@@ -8,7 +8,8 @@
   "scripts": {
     "test": "playwright test",
     "lint": "eslint .",
-    "icons": "node scripts/render-icons.mjs"
+    "icons": "node scripts/render-icons.mjs",
+    "site-images": "node scripts/render-site-images.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

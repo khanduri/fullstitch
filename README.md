@@ -2,6 +2,8 @@
 
 A Chrome extension that captures an entire web page, top to bottom, as one image or PDF.
 
+**Website:** https://khanduri.github.io/fullstitch
+
 It is private by design: Fullstitch has no accounts, no analytics and no servers. It makes no network requests at all, and the extension's security policy blocks them outright, so screenshots never leave your computer.
 
 ## Features
@@ -18,6 +20,18 @@ It is private by design: Fullstitch has no accounts, no analytics and no servers
 - **Very long pages** are split into parts, because browsers cannot hold an image taller than about 16,000 pixels. The parts line up exactly, and the PDF export puts each part on its own page.
 
 ## Install
+
+### With an AI coding agent
+
+If you use Claude Code, Codex, Cursor or a similar agent, paste this prompt:
+
+```text
+Install the Fullstitch Chrome extension for me by following https://github.com/khanduri/fullstitch/blob/main/AGENT_INSTALL.md
+```
+
+[AGENT_INSTALL.md](AGENT_INSTALL.md) tells the agent where to put the code, how to check that it makes no network requests, and how to walk you through the clicks Chrome requires you to do yourself.
+
+### By hand
 
 Fullstitch is not on the Chrome Web Store. You install it straight from this repository:
 
@@ -79,6 +93,8 @@ The tests load the actual extension into Chromium, capture fixture pages made of
 
 `npm run icons` regenerates the PNG icons from `extension/icons/icon.svg`.
 
+The project website lives in `docs/` and is published with GitHub Pages. `npm run site-images` recaptures its screenshots with the real extension, using the demo page in `scripts/site-demo/`.
+
 ### Project layout
 
 ```
@@ -89,7 +105,8 @@ extension/          The extension itself (load this folder in Chrome)
   lib/              Stitching, storage, PDF writer, file helpers
   pages/            Viewer and history pages
 test/               Playwright tests and fixture pages
-scripts/            Icon rendering
+docs/               Project website (GitHub Pages)
+scripts/            Icon and website image rendering
 ```
 
 ## License

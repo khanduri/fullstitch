@@ -11,6 +11,10 @@ export default [
     },
   },
   {
+    files: ['docs/**/*.js'],
+    languageOptions: { sourceType: 'script', globals: globals.browser },
+  },
+  {
     files: ['test/fixtures/**/*.js'],
     languageOptions: { sourceType: 'script', globals: globals.browser },
   },

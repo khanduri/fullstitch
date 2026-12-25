@@ -24,6 +24,28 @@ async function testCopyOfExtension() {
   return dir;
 }
 
+// Starts Chromium with a test copy of the extension loaded. `close` also removes the copy.
+export async function launchWithExtension({ scaleFactor = 1, headless = !process.env.HEADED } = {}) {
+  const extensionDir = await testCopyOfExtension();
+  const context = await chromium.launchPersistentContext('', {
+    channel: 'chromium',
+    headless,
+    viewport: null,
+    acceptDownloads: true,
+    args: [
+      `--disable-extensions-except=${extensionDir}`,
+      `--load-extension=${extensionDir}`,
+      `--window-size=${WINDOW.width},${WINDOW.height}`,
+      `--force-device-scale-factor=${scaleFactor}`,
+    ],
+  });
+  const close = async () => {
+    await context.close();
+    await rm(extensionDir, { recursive: true, force: true });
+  };
+  return { context, close };
+}
+
 export const test = base.extend({
   scaleFactor: [1, { option: true }],
 
@@ -50,22 +72,9 @@ export const test = base.extend({
   ],
 
   context: async ({ scaleFactor }, use) => {
-    const extensionDir = await testCopyOfExtension();
-    const context = await chromium.launchPersistentContext('', {
-      channel: 'chromium',
-      headless: !process.env.HEADED,
-      viewport: null,
-      acceptDownloads: true,
-      args: [
-        `--disable-extensions-except=${extensionDir}`,
-        `--load-extension=${extensionDir}`,
-        `--window-size=${WINDOW.width},${WINDOW.height}`,
-        `--force-device-scale-factor=${scaleFactor}`,
-      ],
-    });
+    const { context, close } = await launchWithExtension({ scaleFactor });
     await use(context);
-    await context.close();
-    await rm(extensionDir, { recursive: true, force: true });
+    await close();
   },
 
   serviceWorker: async ({ context }, use) => {
