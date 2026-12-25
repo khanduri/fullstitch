@@ -1,0 +1,22 @@
+{
+  "name": "fullstitch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private, offline full page screenshots for Chrome.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "lint": "eslint .",
+    "icons": "node scripts/render-icons.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

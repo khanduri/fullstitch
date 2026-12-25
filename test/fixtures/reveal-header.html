@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Header revealed on scroll fixture</title>
+    <style>
+      body { margin: 0; }
+      .band { height: 300px; }
+      /* Like many news and wiki sites: a compact header that only appears after scrolling. */
+      #compact { position: fixed; top: 0; left: 0; right: 0; height: 40px; background: rgb(255, 0, 255); visibility: hidden; }
+      body.scrolled #compact { visibility: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="compact"></div>
+    <main id="bands"></main>
+    <script src="bands.js" data-count="20" data-height="300"></script>
+    <script>
+      addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 200));
+    </script>
+  </body>
+</html>

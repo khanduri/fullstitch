@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Growing page fixture</title>
+    <style>
+      body { margin: 0; }
+      .band { height: 250px; }
+    </style>
+  </head>
+  <body>
+    <main id="bands"></main>
+    <script src="bands.js" data-count="12" data-height="250"></script>
+    <script>
+      // Simulates infinite scroll: more content appears near the bottom, up to 24 bands.
+      addEventListener('scroll', () => {
+        const nearBottom = scrollY + innerHeight > document.body.scrollHeight - 300;
+        if (nearBottom && document.querySelectorAll('.band').length < 24) window.addBands(4);
+      });
+    </script>
+  </body>
+</html>

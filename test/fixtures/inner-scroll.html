@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Inner scroller fixture</title>
+    <style>
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      .topbar { height: 60px; background: rgb(20, 20, 20); }
+      #bands { position: absolute; top: 60px; bottom: 0; left: 0; right: 0; overflow-y: auto; }
+      .band { height: 150px; }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"></div>
+    <div id="bands"></div>
+    <script src="bands.js" data-count="30" data-height="150"></script>
+  </body>
+</html>

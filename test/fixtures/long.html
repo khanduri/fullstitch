@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Long page fixture</title>
+    <style>
+      body { margin: 0; font: 16px sans-serif; }
+      header { position: fixed; top: 0; left: 0; right: 0; height: 50px; background: rgb(255, 0, 255); z-index: 5; }
+      .sticky { position: sticky; top: 0; height: 40px; background: rgb(0, 255, 255); z-index: 4; }
+      .band { height: 200px; }
+    </style>
+  </head>
+  <body>
+    <header></header>
+    <main id="bands"></main>
+    <script src="bands.js" data-count="40" data-height="200" data-sticky-after="5"></script>
+  </body>
+</html>
